@@ -1,9 +1,12 @@
+import toast from 'react-hot-toast';
 import CopyIcon from '../assets/copy.svg';
+import OutputPreviewModal from './OutputPreviewModal';
 
-const KeyboardOutput = ({ text }) => {
+const KeyboardOutput = ({ text, medicalTokens }) => {
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(text);
+      toast.success('Text copied to clipboard!');
     } catch (err) {
       console.error('Failed to copy text with the following error:', err);
     }
@@ -15,6 +18,7 @@ const KeyboardOutput = ({ text }) => {
         <h1 className="text-gray-700 font-semibold mb-8">Typed Message</h1>
         <div className="relative">
           <input
+            id="patient-message-output"
             type="text"
             value={text}
             readOnly
@@ -29,6 +33,7 @@ const KeyboardOutput = ({ text }) => {
             <img src={CopyIcon} alt="Copy" className="w-6 h-6 bg-white" />
           </button>
         </div>
+        <OutputPreviewModal text={text} medicalTokens={medicalTokens} />
       </div>
     </div>
   );
